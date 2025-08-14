@@ -1,0 +1,284 @@
+/*
+	Birthday Treasure Hunt - Styles
+	Theme: Cute & fun birthday with balloons, confetti, bright colors
+*/
+
+/* CSS Reset (light) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; }
+
+/* Root variables */
+:root {
+	--bg1: #ffe9f0;
+	--bg2: #e6f7ff;
+	--accent1: #ff6fb5; /* pink */
+	--accent2: #7cd1f9; /* blue */
+	--accent3: #ffd66b; /* yellow */
+	--accent4: #9df3c4; /* mint */
+	--accent5: #b29bff; /* purple */
+	--text: #2a2a2a;
+	--white: #ffffff;
+	--shadow: 0 10px 30px rgba(0,0,0,0.08);
+	--header-h: 64px;
+}
+
+/* Background */
+body {
+	font-family: 'Baloo 2', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+	color: var(--text);
+	background: radial-gradient(1200px 800px at 10% 10%, #fff7fb 0%, transparent 60%),
+		radial-gradient(1000px 700px at 90% 20%, #f0fbff 0%, transparent 60%),
+		linear-gradient(135deg, var(--bg1), var(--bg2));
+	background-attachment: fixed;
+	min-height: 100dvh;
+	line-height: 1.4;
+}
+
+/* Header */
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	height: var(--header-h);
+	padding: 0 16px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: rgba(255,255,255,0.75);
+	backdrop-filter: blur(8px);
+	border-bottom: 2px dashed rgba(0,0,0,0.05);
+}
+
+.brand {
+	font-family: 'Pacifico', cursive;
+	font-weight: 400;
+	font-size: 28px;
+	margin: 0;
+	color: #ff4fa3;
+	text-shadow: 0 1px 0 #fff;
+}
+
+.audio-toggle {
+	font-size: 22px;
+	line-height: 1;
+	padding: 10px 14px;
+	border: none;
+	background: var(--white);
+	border-radius: 999px;
+	box-shadow: var(--shadow);
+	cursor: pointer;
+	transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+.audio-toggle:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+}
+
+/* Play Area */
+.play-area {
+	position: relative;
+	min-height: calc(100dvh - var(--header-h));
+	overflow: hidden;
+	padding: clamp(8px, 2vw, 20px);
+	display: grid;
+	place-items: center;
+}
+
+/* Balloon styles (pure CSS shape) */
+.balloon {
+	position: absolute;
+	width: clamp(68px, 14vw, 120px);
+	height: clamp(88px, 20vw, 170px);
+	transform-origin: center bottom;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	background: transparent;
+	cursor: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'>\
+<path fill='%23ff6fb5' d='M13 2c3.866 0 7 3.134 7 7c0 2.848-1.642 5.306-4 6.42V17a2 2 0 0 1-2 2h-1.382l-1.724 3.447a1 1 0 1 1-1.788-.894L10.382 19H9a2 2 0 0 1-2-2v-1.58C4.642 14.306 3 11.848 3 9c0-3.866 3.134-7 7-7z'/>\
+</svg>") 12 12, pointer;
+	outline: none;
+}
+
+.balloon .shape {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 55% 55% 50% 50% / 60% 60% 40% 40%;
+	box-shadow: inset -8px -12px 0 rgba(0,0,0,0.06), var(--shadow);
+	transition: transform 250ms ease, opacity 250ms ease, filter 250ms ease;
+}
+
+.balloon .knot {
+	position: absolute;
+	bottom: -8px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 0;
+	height: 0;
+	border-left: 8px solid transparent;
+	border-right: 8px solid transparent;
+	border-top: 12px solid currentColor;
+	opacity: 0.9;
+}
+
+.balloon .string {
+	position: absolute;
+	bottom: -56px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 2px;
+	height: 56px;
+	background: rgba(0,0,0,0.15);
+	border-radius: 2px;
+}
+
+.balloon .confetti-emoji {
+	position: absolute;
+	font-size: clamp(18px, 3.6vw, 28px);
+	filter: drop-shadow(0 2px 0 rgba(0,0,0,0.06));
+}
+
+/* Color variations */
+.balloon.color-1 { color: var(--accent1); }
+.balloon.color-1 .shape { background: linear-gradient(145deg, #ff8dc7, #ff58ae); }
+.balloon.color-2 { color: var(--accent2); }
+.balloon.color-2 .shape { background: linear-gradient(145deg, #a3e4ff, #6ecbfb); }
+.balloon.color-3 { color: var(--accent3); }
+.balloon.color-3 .shape { background: linear-gradient(145deg, #ffe49b, #ffd05b); }
+.balloon.color-4 { color: var(--accent4); }
+.balloon.color-4 .shape { background: linear-gradient(145deg, #bdf7da, #90f1bf); }
+.balloon.color-5 { color: var(--accent5); }
+.balloon.color-5 .shape { background: linear-gradient(145deg, #cdbbff, #ac97ff); }
+
+/* Floating animation */
+@keyframes floatY {
+	0% { transform: translateY(0px) }
+	50% { transform: translateY(-22px) }
+	100% { transform: translateY(0px) }
+}
+
+.balloon.floating { animation: floatY 5.6s ease-in-out infinite; }
+
+/* Pop animation */
+@keyframes popOut {
+	0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+	70% { transform: scale(1.08); filter: brightness(1.2); }
+	100% { transform: scale(0.2); opacity: 0; }
+}
+.balloon.popped .shape,
+.balloon.popped .knot,
+.balloon.popped .string,
+.balloon.popped .confetti-emoji { animation: popOut 380ms ease forwards; }
+
+/* Message bubble shown after popping */
+.message-bubble {
+	position: absolute;
+	min-width: clamp(140px, 34vw, 260px);
+	max-width: min(74vw, 320px);
+	padding: 12px 14px;
+	background: var(--white);
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+	transform: translate(-50%, -50%);
+	left: 50%;
+	top: 50%;
+	opacity: 0;
+	translate: 0 8px;
+	transition: opacity 260ms ease, translate 260ms ease;
+	text-align: center;
+	font-weight: 600;
+}
+
+.message-bubble.show { opacity: 1; translate: 0 0; }
+
+/* Final overlay */
+.final-overlay {
+	position: fixed;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: radial-gradient(1000px 700px at 30% 20%, rgba(255,255,255,0.85), rgba(255,255,255,0.6)),
+		linear-gradient(135deg, rgba(255, 240, 248, 0.9), rgba(230, 247, 255, 0.9));
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 300ms ease;
+	z-index: 10;
+}
+
+.final-overlay.show { opacity: 1; pointer-events: auto; }
+
+.confetti-canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.final-content {
+	position: relative;
+	z-index: 1;
+	text-align: center;
+	padding: clamp(16px, 4vw, 28px);
+	background: rgba(255,255,255,0.8);
+	border-radius: 20px;
+	box-shadow: var(--shadow);
+}
+
+.final-title {
+	font-family: 'Pacifico', cursive;
+	font-size: clamp(28px, 8vw, 52px);
+	margin: 0 0 6px 0;
+	color: #ff4fa3;
+}
+
+.final-sub { margin: 0 0 14px 0; font-size: clamp(14px, 3.4vw, 18px); }
+
+.btn {
+	border: none;
+	background: linear-gradient(135deg, #ff8dc7, #ff58ae);
+	color: white;
+	padding: 10px 16px;
+	border-radius: 12px;
+	cursor: pointer;
+	box-shadow: var(--shadow);
+	font-weight: 700;
+	transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0,0,0,0.12); }
+
+/* Decorative confetti background dots */
+.play-area::before,
+.play-area::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image:
+		radial-gradient(circle at 20% 30%, rgba(255,111,181,0.25) 2px, transparent 3px),
+		radial-gradient(circle at 80% 20%, rgba(124,209,249,0.25) 2px, transparent 3px),
+		radial-gradient(circle at 60% 70%, rgba(255,214,107,0.25) 2px, transparent 3px),
+		radial-gradient(circle at 30% 80%, rgba(178,155,255,0.25) 2px, transparent 3px);
+	background-size: 160px 160px;
+	pointer-events: none;
+}
+.play-area::after { filter: blur(1px); opacity: 0.7; }
+
+/* Responsive tweaks */
+@media (max-width: 780px) {
+	.site-header { height: 58px; }
+	.brand { font-size: 24px; }
+}
+
+@media (max-width: 480px) {
+	.audio-toggle { padding: 8px 12px; font-size: 20px; }
+	.message-bubble { min-width: 62vw; }
+}
+
+

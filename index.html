@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Birthday Treasure Hunt</title>
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+	<!-- Styles -->
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<!-- Header / Controls -->
+	<header class="site-header">
+		<h1 class="brand">Birthday Treasure Hunt</h1>
+	</header>
+
+	<!-- Main Play Area -->
+	<main id="play-area" class="play-area" aria-live="polite" aria-atomic="true">
+		<!-- Balloons are injected by JS -->
+	</main>
+
+	<!-- Final Message Overlay -->
+	<section id="final-overlay" class="final-overlay" aria-hidden="true" role="dialog" aria-labelledby="final-title">
+		<canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+		<div class="final-content">
+			<h2 id="final-title" class="final-title">Happy Birthday <span id="birthday-name">Friend</span> 🎉</h2>
+			<p class="final-sub">Wishing you the most magical day!</p>
+			<button id="close-final" class="btn">Replay</button>
+		</div>
+	</section>
+
+	<!-- Background music (royalty-free sample from Pixabay) -->
+	<!-- Track: "Happy Kids" by PenguinMusic (Pixabay License) → https://pixabay.com/music/children-happy-kids-112193/ -->
+	<audio id="bg-music" loop preload="none">
+		<source src="https://cdn.pixabay.com/download/audio/2021/09/06/audio_0a1fbb3f50.mp3?filename=happy-kids-9702.mp3" type="audio/mpeg" />
+		Your browser does not support the audio element.
+	</audio>
+
+	<!-- Scripts -->
+	<script src="script.js"></script>
+</body>
+</html>
+
+
